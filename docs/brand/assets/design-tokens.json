@@ -1,0 +1,32 @@
+{
+  "color": {
+    "ink": "#14182B",
+    "violet": "#5947D7",
+    "mint": "#B7F4D1",
+    "paper": "#F5F4FB",
+    "white": "#FFFFFF",
+    "muted": "#596174",
+    "border": "#DEDFE8",
+    "darkSurface": "#252A40"
+  },
+  "typography": {
+    "ui": "Lato",
+    "reading": "Noto Serif",
+    "displayWeight": 800,
+    "bodyWeight": 400
+  },
+  "spacing": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    32,
+    48,
+    64
+  ],
+  "radius": {
+    "button": 16,
+    "card": 20
+  }
+}

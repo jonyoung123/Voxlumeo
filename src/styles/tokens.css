@@ -1,0 +1,101 @@
+/*
+ * Voxlumeo semantic design tokens (operator UI).
+ *
+ * Brand source of truth: docs/brand/Voxlumeo_Brand_Guidelines.pdf and
+ * docs/brand/assets/design-tokens.json.
+ *   Midnight Ink #14182B · Signal Violet #5947D7 · Lume Mint #B7F4D1
+ *   Soft Paper #F5F4FB · White #FFFFFF · Slate #596174
+ *   Border #DEDFE8 · Dark surface #252A40
+ *
+ * Components consume only the semantic names below (via Tailwind utilities
+ * defined in globals.css), never raw brand hex values. Audience / broadcast
+ * styling is deliberately separate and must not depend on the operator theme.
+ *
+ * Contrast pairs are verified by src/core/theme/tokens.test.ts (WCAG AA).
+ * Guideline rules honoured: no mint text on white; ink on mint; white on violet.
+ */
+
+/* `.vx-scope-*` lets a subtree (e.g. theme preview cards) render either theme. */
+.vx-scope-light,
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --vx-canvas: #f5f4fb; /* Soft Paper */
+  --vx-surface: #ffffff;
+  --vx-surface-sunken: #edecf6;
+  --vx-surface-raised: #ffffff;
+  --vx-border: #dedfe8;
+  --vx-border-strong: #c4c6d4;
+
+  /* Text */
+  --vx-fg: #14182b; /* Midnight Ink */
+  --vx-fg-muted: #596174; /* Slate */
+
+  /* Action (Signal Violet) */
+  --vx-accent: #5947d7;
+  --vx-accent-hover: #4a39c4;
+  --vx-on-accent: #ffffff;
+  --vx-accent-fg: #4c3bc9;
+  --vx-accent-soft: #ece9fc;
+
+  /* Discovery / match (Lume Mint) — only ever behind ink text */
+  --vx-discovery: #b7f4d1;
+  --vx-on-discovery: #14182b;
+  --vx-success-fg: #1c6e45;
+
+  /* On-air / program (semantic, always paired with a text label) */
+  --vx-live: #c8263c;
+  --vx-on-live: #ffffff;
+  --vx-live-fg: #a61d31;
+  --vx-live-soft: #fce8eb;
+
+  /* Caution / degraded */
+  --vx-warning-fg: #7a5200;
+  --vx-warning-soft: #fff4d6;
+
+  --vx-focus: #5947d7;
+  --vx-shadow: 0 1px 2px rgb(20 24 43 / 0.06), 0 4px 16px rgb(20 24 43 / 0.06);
+
+  /* Stage: an always-dark surface (program monitor, hero) in both themes. */
+  --vx-stage: #14182b;
+  --vx-on-stage: #f5f4fb;
+  --vx-on-stage-muted: #c9cce0;
+  --vx-stage-accent: #b7f4d1;
+}
+
+.vx-scope-dark,
+.dark {
+  color-scheme: dark;
+
+  --vx-canvas: #14182b; /* Midnight Ink */
+  --vx-surface: #1d2135;
+  --vx-surface-sunken: #10131f;
+  --vx-surface-raised: #252a40; /* Dark surface */
+  --vx-border: #2f3550;
+  --vx-border-strong: #434a68;
+
+  --vx-fg: #f5f4fb;
+  --vx-fg-muted: #a9aec4;
+
+  --vx-accent: #5947d7;
+  --vx-accent-hover: #6a59e6;
+  --vx-on-accent: #ffffff;
+  --vx-accent-fg: #b3a9ff;
+  --vx-accent-soft: #2b2856;
+
+  --vx-discovery: #b7f4d1;
+  --vx-on-discovery: #14182b;
+  --vx-success-fg: #b7f4d1;
+
+  --vx-live: #c8263c;
+  --vx-on-live: #ffffff;
+  --vx-live-fg: #ff8a98;
+  --vx-live-soft: #3a1a26;
+
+  --vx-warning-fg: #ffd27a;
+  --vx-warning-soft: #3a3118;
+
+  --vx-focus: #b3a9ff;
+  --vx-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.25);
+}

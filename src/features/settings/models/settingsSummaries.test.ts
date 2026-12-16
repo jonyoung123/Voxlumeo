@@ -1,0 +1,79 @@
+import { describe, expect, it } from "vitest";
+import { measureStoredBytes } from "../viewmodels/useSettingsOverview";
+import { SETTINGS_CATEGORIES, SETTINGS_CATEGORY_IDS, parseSettingsHash } from "./settingsCategories";
+import { formatBytes, summarizeSettings, type SettingsSummaryInput } from "./settingsSummaries";
+
+const base: SettingsSummaryInput = {
+  theme: "dark",
+  layout: "auto",
+  textScale: "default",
+  storedBytes: 412,
+  shortcutCount: 6,
+  runtime: "desktop",
+};
+
+describe("settings categories", () => {
+  it("parses only known category hashes", () => {
+    expect(parseSettingsHash("#privacy")).toBe("privacy");
+    expect(parseSettingsHash("#Privacy")).toBe("privacy");
+    expect(parseSettingsHash("")).toBeNull();
+    expect(parseSettingsHash("#")).toBeNull();
+    expect(parseSettingsHash("#history")).toBeNull();
+    expect(parseSettingsHash("#%E0%A4%A")).toBeNull();
+  });
+
+  it("defines every id exactly once, with no history category", () => {
+    expect(SETTINGS_CATEGORIES.map((c) => c.id)).toEqual([...SETTINGS_CATEGORY_IDS]);
+    expect(SETTINGS_CATEGORIES.some((c) => /history/i.test(`${c.id} ${c.label} ${c.description}`))).toBe(false);
+  });
+});
+
+describe("summarizeSettings", () => {
+  it("summarises appearance from real preferences", () => {
+    expect(summarizeSettings(base).appearance.summary).toBe("Dark · Auto layout · Default text");
+    expect(summarizeSettings({ ...base, theme: undefined, layout: "mobile", textScale: "larger" }).appearance.summary).toBe(
+      "Compact layout · Larger text",
+    );
+  });
+
+  it("badges planned categories with their phase and nothing else", () => {
+    const summaries = summarizeSettings(base);
+    expect(summaries.audio.badge).toBe("Phase 4");
+    expect(summaries.recognition.badge).toBe("Phase 5");
+    expect(summaries.presentation.badge).toBe("Phase 3");
+    expect(summaries.appearance.badge).toBeUndefined();
+    expect(summaries.privacy.badge).toBeUndefined();
+  });
+
+  it("reports storage, shortcuts and version honestly", () => {
+    const summaries = summarizeSettings({ ...base, version: "0.1.0" });
+    expect(summaries.content.summary).toBe("Preferences · 412 B");
+    expect(summarizeSettings({ ...base, storedBytes: null }).content.summary).toBe("Preferences only");
+    expect(summarizeSettings({ ...base, storedBytes: 0 }).content.summary).toBe("Defaults · nothing stored yet");
+    expect(summaries.shortcuts.summary).toBe("6 shortcuts");
+    expect(summaries.about.summary).toBe("Version 0.1.0");
+    expect(summarizeSettings({ ...base, runtime: "browser" }).about.summary).toBe("Browser preview");
+  });
+});
+
+describe("storage measurement", () => {
+  it("formats bytes", () => {
+    expect(formatBytes(0)).toBe("0 B");
+    expect(formatBytes(2048)).toBe("2.0 KB");
+    expect(formatBytes(3 * 1024 * 1024)).toBe("3.0 MB");
+  });
+
+  it("counts only Voxlumeo keys, as UTF-16", () => {
+    const data: Record<string, string> = { "voxlumeo.theme": "dark", unrelated: "x".repeat(100) };
+    const bytes = measureStoredBytes({ getItem: (key) => data[key] ?? null });
+    expect(bytes).toBe(("voxlumeo.theme".length + "dark".length) * 2);
+    expect(measureStoredBytes(null)).toBeNull();
+    expect(
+      measureStoredBytes({
+        getItem: () => {
+          throw new Error("denied");
+        },
+      }),
+    ).toBeNull();
+  });
+});

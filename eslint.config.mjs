@@ -12,6 +12,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Generated native build output and schemas.
+    "src-tauri/target/**",
+    "src-tauri/gen/**",
+    "playwright-report/**",
+    "test-results/**",
   ]),
 ]);
 

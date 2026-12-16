@@ -1,26 +1,128 @@
 @import "tailwindcss";
+@import "../styles/fonts.css";
+@import "../styles/tokens.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* next-themes applies `class="dark"` on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/*
+ * `wide:` = desktop layout. Driven by the Layout preference written to
+ * <html data-layout="auto|desktop|mobile"> before first paint:
+ *   desktop → always wide; mobile → never wide; auto → wide from 64rem.
+ */
+@custom-variant wide {
+  &:where([data-layout="desktop"], [data-layout="desktop"] *) {
+    @slot;
+  }
+  @media (min-width: 64rem) {
+    &:where([data-layout="auto"], [data-layout="auto"] *) {
+      @slot;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/*
+ * `rail:` = Desktop layout forced on a narrow window. The sidebar collapses to
+ * an icon rail so page content keeps usable width. Page-level multi-column
+ * layouts use container queries (`@container` on <main>), never `wide:` alone.
+ */
+@custom-variant rail {
+  @media (max-width: 47.99rem) {
+    &:where([data-layout="desktop"], [data-layout="desktop"] *) {
+      @slot;
+    }
+  }
+}
+
+@theme inline {
+  --color-canvas: var(--vx-canvas);
+  --color-surface: var(--vx-surface);
+  --color-sunken: var(--vx-surface-sunken);
+  --color-raised: var(--vx-surface-raised);
+  --color-line: var(--vx-border);
+  --color-line-strong: var(--vx-border-strong);
+  --color-fg: var(--vx-fg);
+  --color-fg-muted: var(--vx-fg-muted);
+  --color-accent: var(--vx-accent);
+  --color-accent-hover: var(--vx-accent-hover);
+  --color-on-accent: var(--vx-on-accent);
+  --color-accent-fg: var(--vx-accent-fg);
+  --color-accent-soft: var(--vx-accent-soft);
+  --color-discovery: var(--vx-discovery);
+  --color-on-discovery: var(--vx-on-discovery);
+  --color-success-fg: var(--vx-success-fg);
+  --color-live: var(--vx-live);
+  --color-on-live: var(--vx-on-live);
+  --color-live-fg: var(--vx-live-fg);
+  --color-live-soft: var(--vx-live-soft);
+  --color-warning-fg: var(--vx-warning-fg);
+  --color-warning-soft: var(--vx-warning-soft);
+  --color-focus: var(--vx-focus);
+  --color-stage: var(--vx-stage);
+  --color-on-stage: var(--vx-on-stage);
+  --color-on-stage-muted: var(--vx-on-stage-muted);
+  --color-stage-accent: var(--vx-stage-accent);
+
+  --font-sans: "Lato", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Noto Serif", ui-serif, Georgia, "Times New Roman", serif;
+
+  /* Brand radii (design-tokens.json): button 16, card 20. */
+  --radius-button: 16px;
+  --radius-card: 20px;
+  --radius-control: 10px;
+
+  --shadow-card: var(--vx-shadow);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  html[data-text-scale="large"] {
+    font-size: 112.5%;
+  }
+  html[data-text-scale="larger"] {
+    font-size: 125%;
+  }
+
+  body {
+    background: var(--vx-canvas);
+    color: var(--vx-fg);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--vx-focus);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--vx-accent-soft);
+    color: var(--vx-fg);
+  }
+}
+
+/* Reduced motion: honour the OS by default; the Motion preference can force it. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+html[data-motion="reduce"] *,
+html[data-motion="reduce"] *::before,
+html[data-motion="reduce"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }

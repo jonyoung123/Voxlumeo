@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "audience",
+  "description": "Projector window: listen for approved program updates and read its own snapshot. No recording, filesystem, import, approval or window commands.",
+  "windows": ["audience"],
+  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten", "audience"]
+}

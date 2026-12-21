@@ -12,7 +12,9 @@ import { useSettingsCategory } from "../viewmodels/useSettingsCategory";
 import { useSettingsOverview } from "../viewmodels/useSettingsOverview";
 import { AppearancePanel } from "./panels/AppearancePanel";
 import { AboutPanel, ContentPanel, PrivacyPanel, ShortcutsPanel } from "./panels/InfoPanels";
-import { AudioPanel, PresentationPanel, RecognitionPanel } from "./panels/PlannedPanels";
+import { RecognitionPanel } from "./panels/RecognitionPanel";
+import { AudioPanel } from "./panels/AudioPanel";
+import { PresentationPanel } from "./panels/PresentationPanel";
 import { SettingsPanel } from "./SettingsPanel";
 
 /**

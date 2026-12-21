@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-set-recognition-edition"
+description = "Enables the set_recognition_edition command without any pre-configured scope."
+commands.allow = ["set_recognition_edition"]
+
+[[permission]]
+identifier = "deny-set-recognition-edition"
+description = "Denies the set_recognition_edition command without any pre-configured scope."
+commands.deny = ["set_recognition_edition"]

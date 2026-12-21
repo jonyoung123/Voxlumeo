@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-get-online-bible-status"
+description = "Enables the get_online_bible_status command without any pre-configured scope."
+commands.allow = ["get_online_bible_status"]
+
+[[permission]]
+identifier = "deny-get-online-bible-status"
+description = "Denies the get_online_bible_status command without any pre-configured scope."
+commands.deny = ["get_online_bible_status"]

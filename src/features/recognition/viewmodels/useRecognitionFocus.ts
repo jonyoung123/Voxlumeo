@@ -13,7 +13,7 @@ import {
 /**
  * Global recognition focus. Lives outside route components so navigating to
  * Music/Bible/Books never silently changes it; it only changes through these
- * explicit actions. Phase 4/5 forwards changes to `set_recognition_focus`.
+ * explicit actions. `useRecognitionSync` forwards changes to `set_recognition_focus`.
  */
 export const recognitionFocusStore = createStore<RecognitionFocus>(AUTO_FOCUS);
 

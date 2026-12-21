@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-remove-song"
+description = "Enables the remove_song command without any pre-configured scope."
+commands.allow = ["remove_song"]
+
+[[permission]]
+identifier = "deny-remove-song"
+description = "Denies the remove_song command without any pre-configured scope."
+commands.deny = ["remove_song"]

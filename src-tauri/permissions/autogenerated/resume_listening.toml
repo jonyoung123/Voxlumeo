@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-resume-listening"
+description = "Enables the resume_listening command without any pre-configured scope."
+commands.allow = ["resume_listening"]
+
+[[permission]]
+identifier = "deny-resume-listening"
+description = "Denies the resume_listening command without any pre-configured scope."
+commands.deny = ["resume_listening"]

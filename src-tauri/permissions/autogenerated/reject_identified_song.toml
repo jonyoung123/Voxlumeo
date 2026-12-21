@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-reject-identified-song"
+description = "Enables the reject_identified_song command without any pre-configured scope."
+commands.allow = ["reject_identified_song"]
+
+[[permission]]
+identifier = "deny-reject-identified-song"
+description = "Denies the reject_identified_song command without any pre-configured scope."
+commands.deny = ["reject_identified_song"]

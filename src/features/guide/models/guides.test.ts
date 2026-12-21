@@ -14,7 +14,7 @@ import {
 
 const ROUTES = new Set(NAV_ITEMS.map((item) => item.href));
 // Highest planned phase in docs/architecture/implementation-plan.md.
-const LAST_PHASE = 8;
+const LAST_PHASE = 12;
 
 describe("guide content", () => {
   it("defines every guide id once, in list order", () => {
@@ -90,8 +90,10 @@ describe("guide availability", () => {
 
   it("reflects the current build", () => {
     expect(guideAvailability(getGuide("getting-started")).status).toBe("available");
-    expect(guideAvailability(getGuide("live-workspace")).status).toBe("partial");
-    expect(guideAvailability(getGuide("obs-overlay"))).toEqual({ status: "planned", phase: 3 });
+    expect(guideAvailability(getGuide("live-workspace")).status).toBe("available");
+    expect(guideAvailability(getGuide("obs-overlay")).status).toBe("available");
+    expect(guideAvailability(getGuide("bible")).status).toBe("available");
+    expect(guideAvailability(getGuide("music")).status).toBe("available");
   });
 });
 

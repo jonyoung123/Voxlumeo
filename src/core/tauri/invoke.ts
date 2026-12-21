@@ -14,17 +14,40 @@ export async function invokeCommand<S extends z.ZodType>(
   schema: S,
   args?: Record<string, unknown>,
 ): Promise<z.infer<S>> {
-  if (getRuntimeKind() !== "desktop") {
-    throw new AppError({
-      code: "native_unavailable",
-      message: "This feature needs the Voxlumeo desktop app.",
-      retryable: false,
-    });
-  }
+  return call(schema, () => invoke(command, args));
+}
+
+/**
+ * Send a user-selected file's bytes as the raw request body (never a path).
+ * Header values are percent-encoded so non-ASCII names survive.
+ */
+export async function invokeUpload<S extends z.ZodType>(
+  command: string,
+  schema: S,
+  bytes: Uint8Array,
+  headers: Record<string, string>,
+): Promise<z.infer<S>> {
+  const encoded = Object.fromEntries(Object.entries(headers).map(([k, v]) => [k, encodeURIComponent(v)]));
+  return call(schema, () => invoke(command, bytes, { headers: encoded }));
+}
+
+export function nativeUnavailable(): AppError {
+  return new AppError({
+    code: "native_unavailable",
+    message: "This feature needs the Voxlumeo desktop app.",
+    retryable: false,
+  });
+}
+
+async function call<S extends z.ZodType>(
+  schema: S,
+  run: () => Promise<unknown>,
+): Promise<z.infer<S>> {
+  if (getRuntimeKind() !== "desktop") throw nativeUnavailable();
 
   let raw: unknown;
   try {
-    raw = await invoke(command, args);
+    raw = await run();
   } catch (error) {
     throw AppError.from(error, "ipc_failed");
   }

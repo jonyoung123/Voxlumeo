@@ -34,10 +34,14 @@ export function useAppearanceSettings() {
     updatePreferences((prev) => ({ ...prev, appearance: { ...prev.appearance, motion } }));
   }, []);
 
-  /** Restore display defaults (theme, layout, text size, motion). Onboarding state is untouched. */
+  /** Restore display defaults (theme, layout, text size, motion, reader settings). Onboarding state is untouched. */
   const resetAppearance = useCallback(() => {
     setTheme("system");
-    updatePreferences((prev) => ({ ...prev, appearance: { ...DEFAULT_PREFERENCES.appearance } }));
+    updatePreferences((prev) => ({
+      ...prev,
+      appearance: { ...DEFAULT_PREFERENCES.appearance },
+      reading: { ...DEFAULT_PREFERENCES.reading },
+    }));
   }, [setTheme]);
 
   return {

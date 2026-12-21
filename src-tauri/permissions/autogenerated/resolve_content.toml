@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-resolve-content"
+description = "Enables the resolve_content command without any pre-configured scope."
+commands.allow = ["resolve_content"]
+
+[[permission]]
+identifier = "deny-resolve-content"
+description = "Denies the resolve_content command without any pre-configured scope."
+commands.deny = ["resolve_content"]

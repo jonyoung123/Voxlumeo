@@ -25,5 +25,30 @@ tauri = { version = "2.13.1", features = [] }
 tauri-plugin-log = "2"
 tokio = { version = "1.54.2", features = ["full"] }
 cpal = "0.18.2"
-hound = "3.5.1"
 thiserror = "2.0.21"
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio", "query", "json"] }
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+getrandom = "0.4"
+futures-util = "0.3"
+tokio-stream = { version = "0.1.19", features = ["sync"] }
+rtrb = "0.4.1"
+hound = "3.5.1"
+whisper-rs = "0.16.0"
+reqwest = { version = "0.13.5", features = ["json", "stream"] }
+sha2 = "0.11.3"
+tract-onnx = "0.23.11"
+keyring = { version = "3", features = ["apple-native", "windows-native"] }
+tauri-plugin-opener = "2"
+libloading = "0.8"
+tiny-skia = "0.11"
+rustybuzz = "0.20"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+tempfile = "3.27.0"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2-av-foundation = { version = "0.3.2", default-features = false, features = ["std", "AVCaptureDevice", "AVMediaFormat"] }
+whisper-rs = { version = "0.16.0", features = ["metal"] }

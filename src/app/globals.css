@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "../styles/fonts.css";
 @import "../styles/tokens.css";
+@import "../styles/stage.css";
 
 /* next-themes applies `class="dark"` on <html>. */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -125,4 +126,22 @@ html[data-motion="reduce"] *::after {
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
   scroll-behavior: auto !important;
+}
+
+/*
+ * Operator-only backdrops for stage previews: a transparency checkerboard
+ * and a neutral "camera" stand-in (no image assets). Never used on outputs.
+ */
+.vx-backdrop-checker {
+  /* Dark, as in video tools, so light overlay text stays legible in preview. */
+  background-color: #2c3044;
+  background-image: repeating-conic-gradient(#3a3f57 0% 25%, #2c3044 0% 50%);
+  background-size: 18px 18px;
+}
+
+.vx-backdrop-camera {
+  background:
+    radial-gradient(ellipse 40% 55% at 50% 62%, #8a7f76 0%, #5a524c 45%, transparent 70%),
+    radial-gradient(circle 9% at 50% 34%, #b39a86 0%, #8d7461 70%, transparent 72%),
+    linear-gradient(180deg, #3d4a5c 0%, #55606e 55%, #2b2f38 100%);
 }

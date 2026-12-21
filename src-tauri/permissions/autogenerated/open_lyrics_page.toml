@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-open-lyrics-page"
+description = "Enables the open_lyrics_page command without any pre-configured scope."
+commands.allow = ["open_lyrics_page"]
+
+[[permission]]
+identifier = "deny-open-lyrics-page"
+description = "Denies the open_lyrics_page command without any pre-configured scope."
+commands.deny = ["open_lyrics_page"]

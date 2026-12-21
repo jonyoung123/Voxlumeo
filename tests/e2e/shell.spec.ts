@@ -184,3 +184,36 @@ test("guide: reachable from a workspace's How to use link and from the compact h
   await page.getByRole("navigation", { name: "Guides" }).getByRole("link", { name: /Keyboard shortcuts/ }).click();
   await expect(page.getByRole("heading", { level: 2, name: "Keyboard shortcuts" })).toBeFocused();
 });
+
+test("live workspace: drag a divider to resize a column; the width is remembered", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const handle = page.getByRole("separator", { name: "Resize Live input" });
+  await expect(handle).toBeVisible();
+
+  const box = (await handle.boundingBox())!;
+  const before = box.x;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 + 128, box.y + box.height / 2, { steps: 8 });
+  await page.mouse.up();
+  await expect(handle).toHaveAttribute("aria-valuenow", "28");
+
+  await page.reload();
+  await expect(page.getByRole("separator", { name: "Resize Live input" })).toHaveAttribute("aria-valuenow", "28");
+  expect((await page.getByRole("separator", { name: "Resize Live input" }).boundingBox())!.x).toBeGreaterThan(before + 100);
+  // Suggestions never gets squeezed off the page.
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+
+  // Keyboard, then double-click reset.
+  const sep = page.getByRole("separator", { name: "Resize Preview & program" });
+  await sep.focus();
+  await page.keyboard.press("ArrowLeft");
+  await expect(sep).toHaveAttribute("aria-valuenow", "24");
+  await sep.dblclick();
+  await expect(sep).toHaveAttribute("aria-valuenow", "23");
+
+  // Hidden in the tabbed layout.
+  await page.setViewportSize({ width: 600, height: 900 });
+  await expect(page.getByRole("separator", { name: "Resize Live input" })).toBeHidden();
+});

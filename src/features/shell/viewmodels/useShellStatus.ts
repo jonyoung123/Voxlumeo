@@ -1,8 +1,8 @@
 "use client";
 
-import { formatElapsed, isCapturing } from "@/features/audio-listener/models/audioSession";
-import { useAudioSession } from "@/features/audio-listener/viewmodels/useAudioSession";
-import { useProgramSummary } from "@/features/presentation/viewmodels/useProgramSummary";
+import { formatElapsed } from "@/features/audio-listener/models/audioSession";
+import { useAudio, useElapsedSeconds } from "@/features/audio-listener/viewmodels/audioStore";
+import { useProgramSummary } from "@/features/presentation/viewmodels/presentationStore";
 import type { BadgeTone } from "@/core/components/Badge";
 
 export interface StatusItem {
@@ -16,27 +16,28 @@ export interface StatusItem {
 
 /** Aggregates the always-visible operator status (mic, program, overlay). */
 export function useShellStatus(): StatusItem[] {
-  const audio = useAudioSession();
+  const { snapshot } = useAudio();
+  const seconds = useElapsedSeconds();
   const program = useProgramSummary();
 
   const mic: StatusItem = (() => {
-    switch (audio.status) {
+    switch (snapshot.state) {
       case "listening":
-        return { id: "microphone", label: `Listening ${formatElapsed(audio.elapsedMs)}`, description: "Microphone is on and listening.", tone: "live", dot: true };
+        return { id: "microphone", label: `Listening ${formatElapsed(seconds * 1000)}`, description: `Microphone is on: listening to ${snapshot.device?.name ?? "the input"}.`, tone: "live", dot: true };
       case "paused":
-        return { id: "microphone", label: "Paused", description: "Listening is paused. The microphone stream is held but not processed.", tone: "warning", dot: true };
+        return { id: "microphone", label: "Paused", description: "Listening is paused. Nothing is being captured until you resume.", tone: "warning", dot: true };
       case "starting":
         return { id: "microphone", label: "Starting…", description: "Starting the microphone.", tone: "warning", dot: true };
-      case "degraded":
-        return { id: "microphone", label: "Degraded", description: "Listening, but recognition is falling behind.", tone: "warning", dot: true };
-      case "error":
-        return { id: "microphone", label: "Mic error", description: "The microphone session stopped because of an error.", tone: "warning", dot: false };
+      case "stopping":
+        return { id: "microphone", label: "Stopping…", description: "Stopping and clearing the session.", tone: "warning", dot: false };
+      case "interrupted":
+        return { id: "microphone", label: "Input lost", description: snapshot.issue?.message ?? "The audio input was lost. Resume or choose another input.", tone: "warning", dot: false };
       default:
-        return { id: "microphone", label: "Mic off", description: "The microphone is off. Nothing is being captured.", tone: "neutral", dot: false };
+        return snapshot.issue
+          ? { id: "microphone", label: "Mic problem", description: snapshot.issue.message, tone: "warning", dot: false }
+          : { id: "microphone", label: "Mic off", description: "The microphone is off. Nothing is being captured.", tone: "neutral", dot: false };
     }
   })();
-  // Defensive: never show a "live" mic indicator unless capture is actually active.
-  if (!isCapturing(audio.status) && mic.tone === "live") mic.tone = "neutral";
 
   const programItem: StatusItem =
     program.visibility === "visible"

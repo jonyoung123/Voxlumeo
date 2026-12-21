@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-restore-program"
+description = "Enables the restore_program command without any pre-configured scope."
+commands.allow = ["restore_program"]
+
+[[permission]]
+identifier = "deny-restore-program"
+description = "Denies the restore_program command without any pre-configured scope."
+commands.deny = ["restore_program"]

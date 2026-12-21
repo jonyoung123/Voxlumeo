@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-set-ndi-config"
+description = "Enables the set_ndi_config command without any pre-configured scope."
+commands.allow = ["set_ndi_config"]
+
+[[permission]]
+identifier = "deny-set-ndi-config"
+description = "Denies the set_ndi_config command without any pre-configured scope."
+commands.deny = ["set_ndi_config"]

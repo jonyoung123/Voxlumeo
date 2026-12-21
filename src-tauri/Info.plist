@@ -4,5 +4,11 @@
 <dict>
     <key>NSMicrophoneUsageDescription</key>
     <string>Voxlumeo listens only after you choose Start, to suggest matching music, Scripture and book passages. Audio is processed on this Mac and is not saved.</string>
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>Voxlumeo uses your local network only when you turn on NDI output, so vMix, OBS (with DistroAV) and other NDI receivers can find the Voxlumeo program source.</string>
+    <key>NSBonjourServices</key>
+    <array>
+        <string>_ndi._tcp</string>
+    </array>
 </dict>
 </plist>

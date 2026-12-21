@@ -17,14 +17,18 @@ import { LogoLockup } from "@/core/components/Logo";
 import { SettingGroup, SettingRow } from "@/core/components/SettingRow";
 import { APP_TAGLINE } from "@/core/config/app";
 import { NAV_ITEMS } from "@/core/config/navigation";
+import { OUTPUT_SHORTCUT_LIST } from "@/features/presentation/models/shortcuts";
+import { SUGGESTION_SHORTCUT_LIST } from "@/features/recognition/models/shortcuts";
+import { OnlineBibleSettings } from "@/features/bible-reader/views/OnlineBibleSettings";
+import { useRecognition } from "@/features/recognition/viewmodels/recognitionStore";
 import { formatChord } from "@/core/keyboard/shortcuts";
 import { useIsMac } from "@/core/keyboard/useIsMac";
 import type { RuntimeKind } from "@/core/tauri/runtime";
 import { formatBytes } from "../../models/settingsSummaries";
 import { useAppearanceSettings } from "../../viewmodels/useAppearanceSettings";
+import { useLibraryOverview } from "../../viewmodels/useLibraryOverview";
 import type { AboutState } from "../../viewmodels/useAboutInfo";
 import { useOnboarding } from "../../viewmodels/useOnboarding";
-import { PlannedBadge } from "../SettingsPanel";
 
 function Value({ children }: { children: ReactNode }) {
   return <span className="text-sm font-bold tabular-nums text-fg">{children}</span>;
@@ -34,11 +38,16 @@ export function ContentPanel({ storedBytes }: { storedBytes: number | null }) {
   const { resetAppearance, ready } = useAppearanceSettings();
   const [confirming, setConfirming] = useState(false);
   const [done, setDone] = useState(false);
+  const libraries = useLibraryOverview();
+  const { models } = useRecognition();
+  const speechModelBytes = models
+    ? models.filter((m) => m.state === "installed").reduce((sum, m) => sum + m.sizeBytes, 0)
+    : null;
 
   return (
     <div className="flex flex-col gap-5">
       <SettingGroup title="Stored on this device">
-        <SettingRow label="Display preferences" description="Theme, layout, text size, motion and whether you dismissed the welcome card.">
+        <SettingRow label="Preferences and bookmarks" description="Theme, layout, text size, motion, reading settings, the welcome card, and bookmarks you saved.">
           <Value>{storedBytes === null ? "—" : formatBytes(storedBytes)}</Value>
         </SettingRow>
         <SettingRow label="Bundled fonts" description="Lato and Noto Serif, included with the app under the SIL Open Font License.">
@@ -47,19 +56,24 @@ export function ContentPanel({ storedBytes }: { storedBytes: number | null }) {
       </SettingGroup>
 
       <SettingGroup title="Libraries & models">
-        <SettingRow label="Bible editions" description="Offline, licensed editions such as WEB, KJV and ASV." badge={<PlannedBadge phase={2} />}>
-          <Value>None yet</Value>
+        <SettingRow label="Bible editions" description={libraries.editions ? libraries.editions.map((e) => e.name).join(", ") : "Bundled, public-domain editions."}>
+          <Value>{libraries.editions ? `${libraries.editions.length} bundled` : "—"}</Value>
         </SettingRow>
-        <SettingRow label="Hymn & song library" description="Public-domain hymns and lyrics you import with permission." badge={<PlannedBadge phase={2} />}>
-          <Value>None yet</Value>
+        <SettingRow label="Hymn & song library" description="Public-domain hymns, plus lyrics you import with permission.">
+          <Value>{libraries.songs ? `${libraries.songs.bundled} bundled · ${libraries.songs.imported} imported` : "—"}</Value>
         </SettingRow>
-        <SettingRow label="Book library" description="DRM-free books you are authorised to use, indexed locally." badge={<PlannedBadge phase={2} />}>
-          <Value>None yet</Value>
+        <SettingRow label="Book library" description="Public-domain books, plus DRM-free books you import, indexed locally.">
+          <Value>{libraries.books ? `${libraries.books.bundled} bundled · ${libraries.books.imported} imported` : "—"}</Value>
         </SettingRow>
-        <SettingRow label="Speech models" description="Downloaded only when you choose to install one." badge={<PlannedBadge phase={5} />}>
-          <Value>0 MB</Value>
+        <SettingRow label="Imported files" description="Remove imported songs and books from the Music and Books readers.">
+          <Value>{libraries.usage ? formatBytes(libraries.usage.importedBytes) : "Desktop app only"}</Value>
+        </SettingRow>
+        <SettingRow label="Speech and sound models" description="Downloaded only when you choose to install one (whisper speech models, optional YAMNet classifier). Remove them in Recognition.">
+          <Value>{speechModelBytes === null ? "Desktop app only" : formatBytes(speechModelBytes)}</Value>
         </SettingRow>
       </SettingGroup>
+
+      <OnlineBibleSettings />
 
       <SettingGroup title="Reset">
         <SettingRow
@@ -104,8 +118,6 @@ export function ContentPanel({ storedBytes }: { storedBytes: number | null }) {
   );
 }
 
-const PLANNED_OUTPUT_SHORTCUTS = ["Take preview live", "Next line or verse", "Previous line or verse", "Blank output", "Dismiss suggestion"];
-
 export function ShortcutsPanel() {
   const mac = useIsMac();
   return (
@@ -141,14 +153,26 @@ export function ShortcutsPanel() {
       </SettingGroup>
 
       <SettingGroup title="Output control">
-        {PLANNED_OUTPUT_SHORTCUTS.map((label) => (
-          <SettingRow key={label} label={label} badge={<PlannedBadge phase={3} />}>
-            <span className="text-sm text-fg-muted">Not assigned yet</span>
+        {OUTPUT_SHORTCUT_LIST.map((shortcut) => (
+          <SettingRow
+            key={shortcut.id}
+            label={shortcut.label}
+            badge={shortcut.affectsAudience ? <Badge tone="live">Audience</Badge> : undefined}
+          >
+            <Kbd keys={formatChord(shortcut.chord, mac)} />
+          </SettingRow>
+        ))}
+      </SettingGroup>
+
+      <SettingGroup title="Suggestions">
+        {SUGGESTION_SHORTCUT_LIST.map((shortcut) => (
+          <SettingRow key={shortcut.id} label={shortcut.label}>
+            <Kbd keys={formatChord(shortcut.chord, mac)} />
           </SettingRow>
         ))}
       </SettingGroup>
       <p className="px-1 text-sm text-fg-muted">
-        Shortcuts that change what the audience sees will always need a deliberate key press and never fire while you type.
+        Shortcuts marked Audience change what the audience sees. They need a modifier key and never fire while you type.
       </p>
     </div>
   );
@@ -182,7 +206,11 @@ export function PrivacyPanel() {
       </SettingGroup>
 
       <SettingGroup title="Stored on this device">
-        <SettingRow label="Display preferences" description="Theme, layout, text size, motion and the welcome card." badge={<Badge tone="discovery">Stored</Badge>} />
+        <SettingRow label="Display and reading preferences" description="Theme, layout, text size, motion, reader settings and the welcome card." badge={<Badge tone="discovery">Stored</Badge>} />
+        <SettingRow label="Bookmarks" description="Only references you chose to save. No reading history." badge={<Badge tone="discovery">Stored</Badge>} />
+        <SettingRow label="Imported songs and books" description="Files you import, with their search index." badge={<Badge tone="discovery">Stored</Badge>} />
+        <SettingRow label="Overlay port and access key" description="So the OBS URL stays the same between launches." badge={<Badge tone="discovery">Stored</Badge>} />
+        <SettingRow label="What was presented" description="Never stored. Every launch starts blank." badge={<Badge>Not stored</Badge>} />
         <SettingRow label="Recordings, transcripts, results" description="Never stored." badge={<Badge>Not stored</Badge>} />
       </SettingGroup>
     </div>

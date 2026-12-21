@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-close-audience-window"
+description = "Enables the close_audience_window command without any pre-configured scope."
+commands.allow = ["close_audience_window"]
+
+[[permission]]
+identifier = "deny-close-audience-window"
+description = "Denies the close_audience_window command without any pre-configured scope."
+commands.deny = ["close_audience_window"]

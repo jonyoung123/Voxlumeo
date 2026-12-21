@@ -43,3 +43,26 @@ next-env.d.ts
 # test artifacts
 /playwright-report
 /test-results
+
+# editors and local tool settings
+.vscode/
+.idea/
+*.swp
+.claude/settings.local.json
+
+# OS clutter
+._*
+Thumbs.db
+Desktop.ini
+
+# logs and scratch files
+*.log
+*.tmp
+/tmp/
+
+# local test recordings and downloaded models (never committed)
+*.wav
+*.aiff
+*.bin
+*.gguf
+*.onnx

@@ -11,6 +11,7 @@ import { ariaKeys, formatChord } from "@/core/keyboard/shortcuts";
 import { useIsMac } from "@/core/keyboard/useIsMac";
 import { cn } from "@/core/utils/cn";
 import { getGuide } from "@/features/guide/models/guides";
+import { OperatorNoticeToast } from "@/features/presentation/views/OperatorNoticeToast";
 import { useGuideTopic } from "@/features/guide/viewmodels/useGuideTopic";
 import { getSettingsCategory } from "@/features/settings/models/settingsCategories";
 import { useSettingsCategory } from "@/features/settings/viewmodels/useSettingsCategory";
@@ -163,6 +164,8 @@ export function AppShell({ children }: { children: ReactNode }) {
         </main>
       </div>
 
+      <OperatorNoticeToast />
+
       {/* Compact bottom navigation */}
       <nav
         aria-label="Workspaces"
@@ -177,7 +180,8 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <Link
                   href={item.href}
                   aria-current={current ? "page" : undefined}
-                  aria-label={item.label}
+                  // The visible short label must be part of the name (WCAG 2.5.3).
+                  aria-label={item.label.includes(item.shortLabel) ? item.label : `${item.shortLabel}: ${item.label}`}
                   className={cn(
                     "flex min-h-14 flex-col items-center justify-center gap-0.5 px-0.5 text-[0.6875rem] font-bold",
                     current ? "text-accent-fg" : "text-fg-muted hover:text-fg",

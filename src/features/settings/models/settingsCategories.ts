@@ -47,26 +47,23 @@ export const SETTINGS_CATEGORIES: readonly SettingsCategory[] = [
     label: "Audio input",
     description: "Input device, level calibration and listening behaviour.",
     icon: AudioLines,
-    plannedPhase: 4,
   },
   {
     id: "recognition",
     label: "Recognition",
-    description: "Speech model, default focus, suggestion sensitivity and online providers.",
+    description: "Local speech model, what to listen for, suggestion behaviour and online providers.",
     icon: ScanSearch,
-    plannedPhase: 5,
   },
   {
     id: "presentation",
     label: "Presentation",
     description: "OBS Browser Source overlay, projector window and output styles.",
     icon: MonitorPlay,
-    plannedPhase: 3,
   },
   {
     id: "content",
     label: "Content & storage",
-    description: "What Voxlumeo keeps on this device: preferences, libraries and models.",
+    description: "What Voxlumeo keeps on this device: preferences, bookmarks, libraries and models.",
     icon: Database,
   },
   {

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-get-audience-status"
+description = "Enables the get_audience_status command without any pre-configured scope."
+commands.allow = ["get_audience_status"]
+
+[[permission]]
+identifier = "deny-get-audience-status"
+description = "Denies the get_audience_status command without any pre-configured scope."
+commands.deny = ["get_audience_status"]

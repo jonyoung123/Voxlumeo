@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-mark-candidate"
+description = "Enables the mark_candidate command without any pre-configured scope."
+commands.allow = ["mark_candidate"]
+
+[[permission]]
+identifier = "deny-mark-candidate"
+description = "Denies the mark_candidate command without any pre-configured scope."
+commands.deny = ["mark_candidate"]

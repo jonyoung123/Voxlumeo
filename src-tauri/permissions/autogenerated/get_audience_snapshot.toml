@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-get-audience-snapshot"
+description = "Enables the get_audience_snapshot command without any pre-configured scope."
+commands.allow = ["get_audience_snapshot"]
+
+[[permission]]
+identifier = "deny-get-audience-snapshot"
+description = "Denies the get_audience_snapshot command without any pre-configured scope."
+commands.deny = ["get_audience_snapshot"]

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-blank-program"
+description = "Enables the blank_program command without any pre-configured scope."
+commands.allow = ["blank_program"]
+
+[[permission]]
+identifier = "deny-blank-program"
+description = "Denies the blank_program command without any pre-configured scope."
+commands.deny = ["blank_program"]

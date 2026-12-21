@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-get-book-chapter"
+description = "Enables the get_book_chapter command without any pre-configured scope."
+commands.allow = ["get_book_chapter"]
+
+[[permission]]
+identifier = "deny-get-book-chapter"
+description = "Denies the get_book_chapter command without any pre-configured scope."
+commands.deny = ["get_book_chapter"]

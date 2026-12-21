@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "notice": "Public-domain hymn texts transcribed by the Voxlumeo project from their historical wording as commonly printed. Hymnals differ in small details: check the wording against the hymnal your congregation uses before public display. Tunes and arrangements are not included.",
+  "songs": [
+    {
+      "id": "amazing-grace",
+      "title": "Amazing Grace",
+      "authors": ["John Newton (1779)", "Final stanza: anonymous, first printed 1829"],
+      "year": 1779,
+      "rights": "Public domain",
+      "sections": [
+        { "id": "v1", "label": "Verse 1", "kind": "verse", "lines": ["Amazing grace! how sweet the sound", "That saved a wretch like me!", "I once was lost, but now am found;", "Was blind, but now I see."] },
+        { "id": "v2", "label": "Verse 2", "kind": "verse", "lines": ["’Twas grace that taught my heart to fear,", "And grace my fears relieved;", "How precious did that grace appear", "The hour I first believed!"] },
+        { "id": "v3", "label": "Verse 3", "kind": "verse", "lines": ["Through many dangers, toils, and snares,", "I have already come;", "’Tis grace hath brought me safe thus far,", "And grace will lead me home."] },
+        { "id": "v4", "label": "Verse 4", "kind": "verse", "lines": ["The Lord has promised good to me,", "His word my hope secures;", "He will my shield and portion be", "As long as life endures."] },
+        { "id": "v5", "label": "Verse 5", "kind": "verse", "lines": ["When we’ve been there ten thousand years,", "Bright shining as the sun,", "We’ve no less days to sing God’s praise", "Than when we’d first begun."] }
+      ]
+    },
+    {
+      "id": "holy-holy-holy",
+      "title": "Holy, Holy, Holy",
+      "authors": ["Reginald Heber (1826)"],
+      "year": 1826,
+      "rights": "Public domain",
+      "sections": [
+        { "id": "v1", "label": "Verse 1", "kind": "verse", "lines": ["Holy, holy, holy! Lord God Almighty!", "Early in the morning our song shall rise to Thee;", "Holy, holy, holy, merciful and mighty!", "God in three Persons, blessed Trinity!"] },
+        { "id": "v2", "label": "Verse 2", "kind": "verse", "lines": ["Holy, holy, holy! all the saints adore Thee,", "Casting down their golden crowns around the glassy sea;", "Cherubim and seraphim falling down before Thee,", "Which wert, and art, and evermore shalt be."] },
+        { "id": "v3", "label": "Verse 3", "kind": "verse", "lines": ["Holy, holy, holy! though the darkness hide Thee,", "Though the eye of sinful man Thy glory may not see;", "Only Thou art holy; there is none beside Thee,", "Perfect in power, in love, and purity."] },
+        { "id": "v4", "label": "Verse 4", "kind": "verse", "lines": ["Holy, holy, holy! Lord God Almighty!", "All Thy works shall praise Thy name, in earth, and sky, and sea;", "Holy, holy, holy! merciful and mighty!", "God in three Persons, blessed Trinity!"] }
+      ]
+    },
+    {
+      "id": "it-is-well",
+      "title": "It Is Well with My Soul",
+      "authors": ["Horatio G. Spafford (1873)"],
+      "year": 1873,
+      "rights": "Public domain",
+      "sections": [
+        { "id": "v1", "label": "Verse 1", "kind": "verse", "lines": ["When peace, like a river, attendeth my way,", "When sorrows like sea billows roll;", "Whatever my lot, Thou hast taught me to say,", "It is well, it is well with my soul."] },
+        { "id": "c", "label": "Refrain", "kind": "chorus", "lines": ["It is well with my soul,", "It is well, it is well with my soul."] },
+        { "id": "v2", "label": "Verse 2", "kind": "verse", "lines": ["Though Satan should buffet, though trials should come,", "Let this blest assurance control,", "That Christ has regarded my helpless estate,", "And hath shed His own blood for my soul."] },
+        { "id": "v3", "label": "Verse 3", "kind": "verse", "lines": ["My sin, oh, the bliss of this glorious thought!", "My sin, not in part but the whole,", "Is nailed to the cross, and I bear it no more,", "Praise the Lord, praise the Lord, O my soul!"] },
+        { "id": "v4", "label": "Verse 4", "kind": "verse", "lines": ["And Lord, haste the day when my faith shall be sight,", "The clouds be rolled back as a scroll;", "The trump shall resound, and the Lord shall descend,", "Even so, it is well with my soul."] }
+      ],
+      "order": ["v1", "c", "v2", "c", "v3", "c", "v4", "c"]
+    },
+    {
+      "id": "blessed-assurance",
+      "title": "Blessed Assurance",
+      "authors": ["Fanny J. Crosby (1873)"],
+      "year": 1873,
+      "rights": "Public domain",
+      "sections": [
+        { "id": "v1", "label": "Verse 1", "kind": "verse", "lines": ["Blessed assurance, Jesus is mine!", "O what a foretaste of glory divine!", "Heir of salvation, purchase of God,", "Born of His Spirit, washed in His blood."] },
+        { "id": "c", "label": "Refrain", "kind": "chorus", "lines": ["This is my story, this is my song,", "Praising my Savior all the day long;", "This is my story, this is my song,", "Praising my Savior all the day long."] },
+        { "id": "v2", "label": "Verse 2", "kind": "verse", "lines": ["Perfect submission, perfect delight,", "Visions of rapture now burst on my sight;", "Angels descending bring from above", "Echoes of mercy, whispers of love."] },
+        { "id": "v3", "label": "Verse 3", "kind": "verse", "lines": ["Perfect submission, all is at rest,", "I in my Savior am happy and blest,", "Watching and waiting, looking above,", "Filled with His goodness, lost in His love."] }
+      ],
+      "order": ["v1", "c", "v2", "c", "v3", "c"]
+    },
+    {
+      "id": "come-thou-fount",
+      "title": "Come, Thou Fount of Every Blessing",
+      "authors": ["Robert Robinson (1758)"],
+      "year": 1758,
+      "rights": "Public domain",
+      "sections": [
+        { "id": "v1", "label": "Verse 1", "kind": "verse", "lines": ["Come, Thou Fount of every blessing,", "Tune my heart to sing Thy grace;", "Streams of mercy, never ceasing,", "Call for songs of loudest praise.", "Teach me some melodious sonnet,", "Sung by flaming tongues above;", "Praise the mount! I’m fixed upon it,", "Mount of Thy redeeming love."] },
+        { "id": "v2", "label": "Verse 2", "kind": "verse", "lines": ["Here I raise mine Ebenezer;", "Hither by Thy help I’m come;", "And I hope, by Thy good pleasure,", "Safely to arrive at home.", "Jesus sought me when a stranger,", "Wandering from the fold of God;", "He, to rescue me from danger,", "Interposed His precious blood."] },
+        { "id": "v3", "label": "Verse 3", "kind": "verse", "lines": ["O to grace how great a debtor", "Daily I’m constrained to be!", "Let Thy goodness, like a fetter,", "Bind my wandering heart to Thee.", "Prone to wander, Lord, I feel it,", "Prone to leave the God I love;", "Here’s my heart, O take and seal it,", "Seal it for Thy courts above."] }
+      ]
+    },
+    {
+      "id": "rock-of-ages",
+      "title": "Rock of Ages",
+      "authors": ["Augustus M. Toplady (1776)"],
+      "year": 1776,
+      "rights": "Public domain",
+      "sections": [
+        { "id": "v1", "label": "Verse 1", "kind": "verse", "lines": ["Rock of Ages, cleft for me,", "Let me hide myself in Thee;", "Let the water and the blood,", "From Thy wounded side which flowed,", "Be of sin the double cure,", "Save from wrath and make me pure."] },
+        { "id": "v2", "label": "Verse 2", "kind": "verse", "lines": ["Not the labors of my hands", "Can fulfill Thy law’s demands;", "Could my zeal no respite know,", "Could my tears forever flow,", "All for sin could not atone;", "Thou must save, and Thou alone."] },
+        { "id": "v3", "label": "Verse 3", "kind": "verse", "lines": ["Nothing in my hand I bring,", "Simply to the cross I cling;", "Naked, come to Thee for dress;", "Helpless, look to Thee for grace;", "Foul, I to the fountain fly;", "Wash me, Savior, or I die."] },
+        { "id": "v4", "label": "Verse 4", "kind": "verse", "lines": ["While I draw this fleeting breath,", "When mine eyes shall close in death,", "When I soar to worlds unknown,", "See Thee on Thy judgment throne,", "Rock of Ages, cleft for me,", "Let me hide myself in Thee."] }
+      ]
+    },
+    {
+      "id": "a-mighty-fortress",
+      "title": "A Mighty Fortress Is Our God",
+      "authors": ["Martin Luther (1529)", "Translated by Frederic H. Hedge (1853)"],
+      "year": 1853,
+      "rights": "Public domain",
+      "sections": [
+        { "id": "v1", "label": "Verse 1", "kind": "verse", "lines": ["A mighty fortress is our God,", "A bulwark never failing;", "Our helper He, amid the flood", "Of mortal ills prevailing:", "For still our ancient foe", "Doth seek to work us woe;", "His craft and power are great,", "And, armed with cruel hate,", "On earth is not his equal."] },
+        { "id": "v2", "label": "Verse 2", "kind": "verse", "lines": ["Did we in our own strength confide,", "Our striving would be losing;", "Were not the right Man on our side,", "The Man of God’s own choosing:", "Dost ask who that may be?", "Christ Jesus, it is He;", "Lord Sabaoth, His name,", "From age to age the same,", "And He must win the battle."] },
+        { "id": "v3", "label": "Verse 3", "kind": "verse", "lines": ["And though this world, with devils filled,", "Should threaten to undo us,", "We will not fear, for God hath willed", "His truth to triumph through us:", "The Prince of Darkness grim,", "We tremble not for him;", "His rage we can endure,", "For lo, his doom is sure,", "One little word shall fell him."] },
+        { "id": "v4", "label": "Verse 4", "kind": "verse", "lines": ["That word above all earthly powers,", "No thanks to them, abideth;", "The Spirit and the gifts are ours", "Through Him who with us sideth:", "Let goods and kindred go,", "This mortal life also;", "The body they may kill:", "God’s truth abideth still,", "His kingdom is forever."] }
+      ]
+    },
+    {
+      "id": "joy-to-the-world",
+      "title": "Joy to the World",
+      "authors": ["Isaac Watts (1719)"],
+      "year": 1719,
+      "rights": "Public domain",
+      "sections": [
+        { "id": "v1", "label": "Verse 1", "kind": "verse", "lines": ["Joy to the world! the Lord is come;", "Let earth receive her King;", "Let every heart prepare Him room,", "And heaven and nature sing,", "And heaven and nature sing,", "And heaven, and heaven, and nature sing."] },
+        { "id": "v2", "label": "Verse 2", "kind": "verse", "lines": ["Joy to the earth! the Savior reigns;", "Let men their songs employ;", "While fields and floods, rocks, hills, and plains", "Repeat the sounding joy,", "Repeat the sounding joy,", "Repeat, repeat the sounding joy."] },
+        { "id": "v3", "label": "Verse 3", "kind": "verse", "lines": ["No more let sins and sorrows grow,", "Nor thorns infest the ground;", "He comes to make His blessings flow", "Far as the curse is found,", "Far as the curse is found,", "Far as, far as the curse is found."] },
+        { "id": "v4", "label": "Verse 4", "kind": "verse", "lines": ["He rules the world with truth and grace,", "And makes the nations prove", "The glories of His righteousness,", "And wonders of His love,", "And wonders of His love,", "And wonders, wonders, of His love."] }
+      ]
+    },
+    {
+      "id": "when-i-survey",
+      "title": "When I Survey the Wondrous Cross",
+      "authors": ["Isaac Watts (1707)"],
+      "year": 1707,
+      "rights": "Public domain",
+      "sections": [
+        { "id": "v1", "label": "Verse 1", "kind": "verse", "lines": ["When I survey the wondrous cross", "On which the Prince of glory died,", "My richest gain I count but loss,", "And pour contempt on all my pride."] },
+        { "id": "v2", "label": "Verse 2", "kind": "verse", "lines": ["Forbid it, Lord, that I should boast,", "Save in the death of Christ my God!", "All the vain things that charm me most,", "I sacrifice them to His blood."] },
+        { "id": "v3", "label": "Verse 3", "kind": "verse", "lines": ["See from His head, His hands, His feet,", "Sorrow and love flow mingled down!", "Did e’er such love and sorrow meet,", "Or thorns compose so rich a crown?"] },
+        { "id": "v4", "label": "Verse 4", "kind": "verse", "lines": ["Were the whole realm of nature mine,", "That were a present far too small;", "Love so amazing, so divine,", "Demands my soul, my life, my all."] }
+      ]
+    }
+  ]
+}

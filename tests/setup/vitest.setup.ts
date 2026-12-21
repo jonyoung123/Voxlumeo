@@ -27,3 +27,8 @@ if (!window.matchMedia) {
     })),
   });
 }
+
+// jsdom does not implement layout scrolling.
+if (typeof Element !== "undefined" && !Element.prototype.scrollIntoView) {
+  Element.prototype.scrollIntoView = () => undefined;
+}

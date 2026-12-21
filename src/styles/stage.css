@@ -1,0 +1,133 @@
+/*
+ * Audience stage — the ONE stylesheet for everything the audience sees.
+ *
+ * Used by: the OBS Browser Source overlay (served by the native loopback
+ * server, which embeds this file), the projector window (/audience) and the
+ * operator's preview/program monitors. Keep it self-contained: no tokens,
+ * no Tailwind, literal brand colours (Midnight Ink #14182B, Lume Mint
+ * #B7F4D1, Soft Paper #F5F4FB) so it renders identically everywhere.
+ *
+ * Sizes use the frame height (cqh) with a vh fallback for older browser
+ * sources, so a 1280×720 and a 1920×1080 canvas look the same.
+ */
+
+.vx-stage-frame {
+  container-type: size;
+  position: relative;
+  overflow: hidden;
+}
+
+.vx-stage {
+  --vx-scale: 1;
+  --vx-margin: 6;
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  padding: calc(var(--vx-margin) * 1vh) calc(var(--vx-margin) * 1vw);
+  padding: calc(var(--vx-margin) * 1cqh) calc(var(--vx-margin) * 1cqw);
+  color: #ffffff;
+  font-family: "Lato", "Helvetica Neue", Arial, sans-serif;
+  pointer-events: none;
+  background: transparent;
+}
+
+.vx-stage[data-visible="false"] .vx-stage__box {
+  display: none;
+}
+
+.vx-stage[data-layout="lowerThird"] {
+  align-items: flex-end;
+}
+
+.vx-stage[data-layout="center"],
+.vx-stage[data-layout="fullscreen"] {
+  align-items: center;
+}
+
+/* Projector layout: an opaque stage is intended here (not on the overlay). */
+.vx-stage[data-layout="fullscreen"] {
+  background: #14182b;
+}
+
+.vx-stage[data-align="left"] {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.vx-stage[data-align="center"] {
+  justify-content: center;
+  text-align: center;
+}
+
+.vx-stage[data-align="right"] {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.vx-stage__box {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 0.45em 0.9em;
+  border-radius: 0.3em;
+}
+
+.vx-stage[data-layout="fullscreen"] .vx-stage__box,
+.vx-stage[data-layout="center"] .vx-stage__box {
+  max-width: 88%;
+}
+
+.vx-stage[data-plate="translucent"] .vx-stage__box {
+  background: rgba(20, 24, 43, 0.72);
+}
+
+.vx-stage[data-plate="solid"] .vx-stage__box {
+  background: #14182b;
+}
+
+.vx-stage__text {
+  margin: 0;
+  font-weight: 700;
+  font-size: calc(5vh * var(--vx-scale));
+  font-size: calc(5cqh * var(--vx-scale));
+  line-height: 1.28;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  /* Outline + soft shadow keep text readable over any camera image. */
+  text-shadow:
+    0 0 0.06em rgba(0, 0, 0, 0.95),
+    0 0.05em 0.12em rgba(0, 0, 0, 0.9),
+    0 0.1em 0.4em rgba(0, 0, 0, 0.6);
+}
+
+.vx-stage[data-layout="fullscreen"] .vx-stage__text {
+  font-size: calc(6.4vh * var(--vx-scale));
+  font-size: calc(6.4cqh * var(--vx-scale));
+  color: #f5f4fb;
+  text-shadow: none;
+}
+
+.vx-stage__line {
+  display: block;
+}
+
+.vx-stage__meta {
+  margin: 0.55em 0 0;
+  font-weight: 700;
+  font-size: calc(2.6vh * var(--vx-scale));
+  font-size: calc(2.6cqh * var(--vx-scale));
+  letter-spacing: 0.02em;
+  color: #b7f4d1;
+  /* Same outline as the main text: readable over bright video too. */
+  text-shadow:
+    0 0 0.06em rgba(0, 0, 0, 0.95),
+    0 0.05em 0.12em rgba(0, 0, 0, 0.9),
+    0 0.1em 0.4em rgba(0, 0, 0, 0.6);
+}
+
+.vx-stage[data-layout="fullscreen"] .vx-stage__meta {
+  font-size: calc(3vh * var(--vx-scale));
+  font-size: calc(3cqh * var(--vx-scale));
+  text-shadow: none;
+}

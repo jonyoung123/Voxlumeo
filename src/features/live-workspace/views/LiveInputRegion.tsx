@@ -1,27 +1,56 @@
 "use client";
 
-import { Mic, Pause, Square, Timer } from "lucide-react";
+import { Mic, Pause, Play, RefreshCw, Square, Timer } from "lucide-react";
 import { Badge } from "@/core/components/Badge";
-import { Button } from "@/core/components/Button";
+import { Button, IconButton } from "@/core/components/Button";
+import { Select } from "@/core/components/FormControls";
 import { LevelMeter } from "@/core/components/LevelMeter";
 import { Notice } from "@/core/components/Notice";
 import { Panel } from "@/core/components/Panel";
-import { formatElapsed, isCapturing, type CaptureUnavailableReason } from "@/features/audio-listener/models/audioSession";
-import { useAudioSession } from "@/features/audio-listener/viewmodels/useAudioSession";
+import { usePreferences } from "@/features/settings/viewmodels/preferencesStore";
+import { describeLevel, formatElapsed, hasSession } from "@/features/audio-listener/models/audioSession";
+import {
+  audioActions,
+  refreshDevices,
+  useAudio,
+  useAudioLevel,
+  useElapsedSeconds,
+} from "@/features/audio-listener/viewmodels/audioStore";
+import { describeSound } from "@/features/recognition/models/recognition";
+import { useRecognition } from "@/features/recognition/viewmodels/recognitionStore";
 import { RecognitionFocusSelector } from "@/features/recognition/views/RecognitionFocusSelector";
+import { TranscriptView } from "@/features/recognition/views/TranscriptView";
 
-const UNAVAILABLE_COPY: Record<CaptureUnavailableReason, string> = {
-  not_implemented:
-    "Microphone capture isn't available in this build yet. Manual search, reading and presentation will work without it.",
-  browser_preview: "Listening needs the Voxlumeo desktop app.",
-  permission_denied: "Microphone access was denied. Allow Voxlumeo in your system privacy settings, then try again.",
-  no_input_device: "No input device was found. Connect a microphone or audio interface.",
-};
+const STATE_BADGE = {
+  idle: { label: "Stopped", tone: "neutral" },
+  starting: { label: "Starting", tone: "warning" },
+  listening: { label: "Listening", tone: "live" },
+  paused: { label: "Paused", tone: "warning" },
+  interrupted: { label: "Input lost", tone: "warning" },
+  stopping: { label: "Stopping", tone: "warning" },
+} as const;
 
 export function LiveInputRegion() {
-  const audio = useAudioSession();
-  const capturing = isCapturing(audio.status);
-  const unavailable = audio.capture.available ? null : audio.capture.reason;
+  const { runtime, snapshot, devices, busy, error } = useAudio();
+  const { preferences } = usePreferences();
+  const level = useAudioLevel();
+  const seconds = useElapsedSeconds();
+  const desktop = runtime === "desktop";
+  const state = snapshot.state;
+  const session = hasSession(state);
+  const badge = STATE_BADGE[state];
+  const selected = preferences.audio.deviceId ?? "";
+  const deviceOptions = [
+    { value: "", label: "System default input" },
+    ...(devices ?? []).map((d) => ({ value: d.id, label: d.isDefault ? `${d.name} (default)` : d.name })),
+  ];
+  if (selected && devices && !devices.some((d) => d.id === selected)) {
+    deviceOptions.push({ value: selected, label: "Saved input (not connected)" });
+  }
+  const meterValue = state === "listening" ? (level?.level ?? 0) : 0;
+  const levelText = describeLevel(level, state);
+  const { status } = useRecognition();
+  const sound = state === "listening" ? describeSound(status?.sound ?? null) : null;
 
   return (
     <Panel
@@ -29,62 +58,93 @@ export function LiveInputRegion() {
       className="flex-1"
       bodyClassName="gap-5"
       actions={
-        <Badge tone={capturing ? "live" : "neutral"} dot={capturing}>
-          {capturing ? "Listening" : "Stopped"}
+        <Badge tone={badge.tone} dot={state === "listening"}>
+          {badge.label}
         </Badge>
       }
     >
-      <dl className="grid grid-cols-2 gap-3 text-sm">
-        <div className="min-w-0 rounded-control bg-sunken px-3 py-2">
-          <dt className="text-xs font-bold text-fg-muted">Input</dt>
-          <dd className="truncate font-bold text-fg">{audio.deviceName ?? "None selected"}</dd>
+      <div className="flex flex-col gap-3">
+        <div className="flex items-end gap-2">
+          <label className="flex min-w-0 flex-1 flex-col gap-1 text-xs font-bold text-fg-muted">
+            Input
+            <Select
+              className="@lg:w-full"
+              value={selected}
+              disabled={!desktop || busy}
+              onChange={(e) => void audioActions.selectDevice(e.target.value || null)}
+              options={deviceOptions}
+            />
+          </label>
+          <IconButton icon={RefreshCw} label="Refresh inputs" disabled={!desktop} onClick={() => void refreshDevices()} />
         </div>
-        <div className="rounded-control bg-sunken px-3 py-2">
-          <dt className="flex items-center gap-1 text-xs font-bold text-fg-muted">
-            <Timer aria-hidden className="size-3.5" /> Elapsed
-          </dt>
-          <dd className="font-bold tabular-nums text-fg">
-            <time dateTime={`PT${Math.floor(audio.elapsedMs / 1000)}S`}>{formatElapsed(audio.elapsedMs)}</time>
-          </dd>
-        </div>
-      </dl>
+        <dl className="grid grid-cols-2 gap-3 text-sm">
+          <div className="min-w-0 rounded-control bg-sunken px-3 py-2">
+            <dt className="text-xs font-bold text-fg-muted">Listening to</dt>
+            <dd className="truncate font-bold text-fg">{session ? (snapshot.device?.name ?? "—") : "Nothing"}</dd>
+          </div>
+          <div className="rounded-control bg-sunken px-3 py-2">
+            <dt className="flex items-center gap-1 text-xs font-bold text-fg-muted">
+              <Timer aria-hidden className="size-3.5" /> Elapsed
+            </dt>
+            <dd className="font-bold tabular-nums text-fg">
+              <time dateTime={`PT${seconds}S`}>{formatElapsed(seconds * 1000)}</time>
+            </dd>
+          </div>
+        </dl>
+      </div>
 
       <div>
-        <LevelMeter
-          label="Input level"
-          value={0}
-          valueText={capturing ? "Level unavailable" : "No signal, not listening"}
-        />
-        <p className="mt-1.5 text-xs text-fg-muted">No signal — not listening.</p>
+        <LevelMeter label="Input level" value={meterValue} valueText={levelText} />
+        <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-xs text-fg-muted">
+          <p aria-hidden>{levelText}</p>
+          {sound ? (
+            <p title="Used only to decide which recognisers to run first. Never shown to the audience.">
+              Sounds like: <strong className="text-fg">{sound.label}</strong> ({sound.detail})
+            </p>
+          ) : null}
+        </div>
       </div>
 
       <RecognitionFocusSelector />
 
       <div className="flex flex-wrap gap-2">
-        <Button variant="primary" icon={Mic} disabled={!!unavailable || capturing} className="flex-1">
-          Start listening
-        </Button>
-        <Button icon={Pause} disabled={!capturing} aria-label="Pause listening">
-          Pause
-        </Button>
-        <Button icon={Square} disabled={!capturing} aria-label="Stop listening">
+        {!session ? (
+          <Button variant="primary" icon={Mic} disabled={!desktop || busy} className="flex-1" onClick={() => void audioActions.start()}>
+            Start listening
+          </Button>
+        ) : state === "listening" ? (
+          <Button icon={Pause} disabled={busy} className="flex-1" onClick={() => void audioActions.pause()}>
+            Pause
+          </Button>
+        ) : (
+          <Button
+            variant="primary"
+            icon={Play}
+            disabled={busy || state === "starting"}
+            className="flex-1"
+            onClick={() => void audioActions.resume()}
+          >
+            Resume
+          </Button>
+        )}
+        <Button icon={Square} disabled={!session || busy} onClick={() => void audioActions.stop()}>
           Stop
         </Button>
       </div>
 
-      {unavailable ? <Notice tone="info">{UNAVAILABLE_COPY[unavailable]}</Notice> : null}
+      {!desktop && runtime !== "unknown" ? <Notice>Listening needs the Voxlumeo desktop app.</Notice> : null}
+      {snapshot.issue ? (
+        <Notice tone="warning" title={state === "interrupted" ? "Input lost" : "Microphone"}>
+          {snapshot.issue.message}
+        </Notice>
+      ) : error ? (
+        <Notice tone="warning">{error}</Notice>
+      ) : null}
+      {desktop && snapshot.permission === "notDetermined" && !session ? (
+        <p className="text-xs text-fg-muted">macOS will ask for microphone access the first time you start.</p>
+      ) : null}
 
-      <section aria-labelledby="transcript-heading" className="flex min-h-32 flex-1 flex-col">
-        <h3 id="transcript-heading" className="text-sm font-bold text-fg">
-          Transcript
-        </h3>
-        <div
-          aria-live="off"
-          className="mt-2 flex flex-1 items-center justify-center rounded-control border border-dashed border-line-strong p-4 text-center text-sm text-fg-muted"
-        >
-          The transcript appears here while you listen. It stays in memory only and is cleared when you stop.
-        </div>
-      </section>
+      <TranscriptView />
     </Panel>
   );
 }

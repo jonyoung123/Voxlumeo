@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-get-program-snapshot"
+description = "Enables the get_program_snapshot command without any pre-configured scope."
+commands.allow = ["get_program_snapshot"]
+
+[[permission]]
+identifier = "deny-get-program-snapshot"
+description = "Denies the get_program_snapshot command without any pre-configured scope."
+commands.deny = ["get_program_snapshot"]

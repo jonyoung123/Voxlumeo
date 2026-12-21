@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-set-provider-consent"
+description = "Enables the set_provider_consent command without any pre-configured scope."
+commands.allow = ["set_provider_consent"]
+
+[[permission]]
+identifier = "deny-set-provider-consent"
+description = "Denies the set_provider_consent command without any pre-configured scope."
+commands.deny = ["set_provider_consent"]

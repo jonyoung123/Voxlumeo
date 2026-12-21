@@ -7,6 +7,8 @@ import { recognitionFocusStore } from "@/features/recognition/viewmodels/useReco
 import { AUTO_FOCUS } from "@/features/recognition/models/contentType";
 import { preferencesStore, usePreferencesSync } from "@/features/settings/viewmodels/preferencesStore";
 import { PREFERENCES_STORAGE_KEY } from "@/features/settings/models/preferences";
+import { resetAudioState, useAudioSync } from "@/features/audio-listener/viewmodels/audioStore";
+import { resetRecognitionState, useRecognitionSync } from "@/features/recognition/viewmodels/recognitionStore";
 
 const push = vi.fn();
 let pathname = "/";
@@ -22,6 +24,8 @@ const { GuideView } = await import("@/features/guide/views/GuideView");
 
 function Sync() {
   usePreferencesSync();
+  useAudioSync();
+  useRecognitionSync();
   return null;
 }
 
@@ -38,6 +42,8 @@ beforeEach(() => {
   push.mockReset();
   pathname = "/";
   recognitionFocusStore.setState(AUTO_FOCUS);
+  resetAudioState();
+  resetRecognitionState();
   preferencesStore.setState({ hydrated: false, preferences: preferencesStore.getState().preferences });
   window.history.replaceState(null, "", "/");
 });
@@ -90,11 +96,14 @@ describe("Live Workspace", () => {
     expect(screen.getByRole("region", { name: "Preview & program" })).toBeInTheDocument();
 
     expect(screen.getByRole("button", { name: "Start listening" })).toBeDisabled();
-    expect(screen.getByText(/isn't available in this build yet/i)).toBeInTheDocument();
+    // The browser preview has no audio engine and says so; nothing is simulated.
+    expect(screen.getByText(/Listening needs the Voxlumeo desktop app/i)).toBeInTheDocument();
     expect(screen.getByRole("meter", { name: "Input level" })).toHaveAttribute("aria-valuenow", "0");
-    // Nothing can reach the audience without content in preview.
-    expect(screen.getByRole("button", { name: "Go live" })).toBeDisabled();
-    expect(screen.getByText("The audience sees nothing.")).toBeInTheDocument();
+    // Nothing can reach the audience without content in preview: there is no Take live yet.
+    expect(screen.getByText(/Nothing in preview/)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Take live/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Next/ })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /Blank/ })).toBeDisabled();
   });
 
   it("keeps the recognition focus in a global store that survives remounts", async () => {
@@ -210,20 +219,28 @@ describe("Settings", () => {
     expect(screen.getByRole("heading", { level: 2, name: "Content & storage" })).toBeInTheDocument();
   });
 
-  it("shows planned sections as disabled previews that do nothing", () => {
-    for (const id of ["audio", "recognition", "presentation"]) {
-      window.history.replaceState(null, "", `/settings#${id}`);
-      const { unmount } = renderApp(<SettingsView />);
-      const panel = screen.getByRole("region", { name: /Audio input|Recognition|Presentation/ });
-      expect(within(panel).getByText(/Coming in Phase \d/)).toBeInTheDocument();
-      within(panel).queryAllByRole("combobox").forEach((el) => expect(el).toBeDisabled());
-      within(panel).queryAllByRole("switch").forEach((el) => expect(el).toBeDisabled());
-      within(panel).queryAllByRole("slider").forEach((el) => expect(el).toBeDisabled());
-      within(panel)
-        .queryAllByRole("button")
-        .forEach((el) => expect(el).toBeDisabled());
-      unmount();
-    }
+  it("shows the audio panel with honest desktop-only controls", () => {
+    window.history.replaceState(null, "", "/settings#audio");
+    renderApp(<SettingsView />);
+    const panel = screen.getByRole("region", { name: /Audio input/ });
+    expect(within(panel).getByText(/Audio input needs the Voxlumeo desktop app/)).toBeInTheDocument();
+    expect(within(panel).getByText("Always manual")).toBeInTheDocument();
+    expect(within(panel).queryByText(/Coming in Phase/)).not.toBeInTheDocument();
+    within(panel).queryAllByRole("combobox").forEach((el) => expect(el).toBeDisabled());
+    within(panel).queryAllByRole("slider").forEach((el) => expect(el).toBeDisabled());
+  });
+
+  it("shows recognition honestly: desktop-only engine, online providers still planned", () => {
+    window.history.replaceState(null, "", "/settings#recognition");
+    renderApp(<SettingsView />);
+    const panel = screen.getByRole("region", { name: /Recognition/ });
+    expect(within(panel).getByText(/Recognition needs the Voxlumeo desktop app/)).toBeInTheDocument();
+    // Online providers are opt-in switches; inert without the desktop app.
+    expect(within(panel).getByRole("switch", { name: /Look up lyrics online/ })).not.toBeChecked();
+    expect(within(panel).queryByText(/Coming in Phase/)).not.toBeInTheDocument();
+    within(panel).queryAllByRole("switch").forEach((el) => expect(el).toBeDisabled());
+    // No download is offered without the native model manager.
+    expect(within(panel).queryByRole("button", { name: /Download/ })).not.toBeInTheDocument();
   });
 
   it("resets display preferences after confirmation", async () => {
@@ -244,7 +261,7 @@ describe("Settings", () => {
     expect(stored.appearance).toMatchObject({ layout: "auto", textScale: "default", motion: "system" });
     // Onboarding state is not part of the display reset.
     expect(stored.onboarding.welcomeDismissed).toBe(true);
-    expect(screen.getByRole("status")).toHaveTextContent("Display preferences were reset.");
+    expect(screen.getByText("Display preferences were reset.")).toHaveAttribute("role", "status");
   });
 
   it("has no history settings in any category", () => {
@@ -278,25 +295,23 @@ describe("Guide", () => {
     const user = userEvent.setup();
     pathname = "/guide";
     renderApp(<GuideView />);
-    await user.click(within(screen.getByRole("navigation", { name: "Guides" })).getByRole("link", { name: /Add the overlay to OBS/ }));
-    expect(window.location.hash).toBe("#obs-overlay");
-    const heading = screen.getByRole("heading", { level: 2, name: "Add the overlay to OBS" });
+    await user.click(within(screen.getByRole("navigation", { name: "Guides" })).getByRole("link", { name: /Find songs and present lyrics/ }));
+    expect(window.location.hash).toBe("#music");
+    const heading = screen.getByRole("heading", { level: 2, name: "Find songs and present lyrics" });
     expect(heading).toHaveFocus();
-    const steps = screen.getByRole("list", { name: /Add the overlay to OBS/ });
-    // Every step of a planned guide is labelled as not in this build.
-    expect(within(steps).getAllByText("Coming in Phase 3")).toHaveLength(within(steps).getAllByRole("listitem").length);
-    expect(screen.getByText(/A look ahead/)).toBeInTheDocument();
+    const steps = screen.getByRole("list", { name: /Find songs and present lyrics/ });
+    expect(within(steps).queryByText(/Coming in Phase/)).not.toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Continue" }));
-    expect(window.location.hash).toBe("#projector");
-    expect(screen.getByRole("heading", { level: 2, name: "Use a projector or second screen" })).toBeInTheDocument();
+    expect(window.location.hash).toBe("#books");
+    expect(screen.getByRole("heading", { level: 2, name: "Use your book library" })).toBeInTheDocument();
   });
 
   it("deep-links to a guide from its hash", () => {
     window.history.replaceState(null, "", "/guide#live-workspace");
     renderApp(<GuideView />);
     expect(screen.getByRole("heading", { level: 2, name: "Run a live session" })).toBeInTheDocument();
-    expect(screen.getByText(/Partly available/)).toBeInTheDocument();
+    expect(screen.queryByText(/Partly available/)).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Open Live Workspace" })).toHaveAttribute("href", "/");
   });
 });

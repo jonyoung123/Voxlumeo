@@ -12,6 +12,11 @@ export interface SettingsSummaryInput {
   /** App version from the native side, if available. */
   version?: string;
   runtime: "desktop" | "browser" | null;
+  /** Output status mirror (from the presentation store). */
+  audio?: { state: string; device: string | null };
+  /** Name of the installed speech model, null when none, undefined when unknown. */
+  speechModel?: string | null;
+  outputs?: { overlay: "stopped" | "starting" | "running" | "error"; projector: "closed" | "open" | "disconnected" };
 }
 
 export interface CategorySummary {
@@ -50,19 +55,40 @@ export function summarizeSettings(input: SettingsSummaryInput): Record<SettingsC
 
   return {
     appearance: { summary: appearance },
-    audio: { summary: "No input device yet", badge: phase("audio") },
-    recognition: { summary: "No speech model installed", badge: phase("recognition") },
-    presentation: { summary: "Overlay off · projector off", badge: phase("presentation") },
+    audio: { summary: audioSummary(input), badge: phase("audio") },
+    recognition: { summary: recognitionSummary(input), badge: phase("recognition") },
+    presentation: { summary: outputsSummary(input), badge: phase("presentation") },
     content: {
       summary:
         input.storedBytes === null
-          ? "Preferences only"
+          ? "Bundled Bible, hymns and books"
           : input.storedBytes === 0
-            ? "Defaults · nothing stored yet"
-            : `Preferences · ${formatBytes(input.storedBytes)}`,
+            ? "Bundled libraries · defaults"
+            : `Bundled libraries · ${formatBytes(input.storedBytes)} of settings`,
     },
     shortcuts: { summary: `${input.shortcutCount} shortcuts` },
     privacy: { summary: "No history · no telemetry" },
     about: { summary: about },
   };
+}
+
+function outputsSummary(input: SettingsSummaryInput): string {
+  if (input.runtime === "browser") return "Needs the desktop app";
+  const overlay = input.outputs?.overlay ?? "stopped";
+  const projector = input.outputs?.projector ?? "closed";
+  const overlayText = overlay === "running" ? "Overlay on" : overlay === "error" ? "Overlay problem" : "Overlay off";
+  return `${overlayText} · projector ${projector === "open" ? "open" : "closed"}`;
+}
+
+function audioSummary(input: SettingsSummaryInput): string {
+  if (input.runtime === "browser") return "Needs the desktop app";
+  const state = input.audio?.state ?? "idle";
+  if (state === "listening" || state === "paused") return `${state === "listening" ? "Listening" : "Paused"} · ${input.audio?.device ?? "input"}`;
+  return input.audio?.device ? `Off · ${input.audio.device}` : "Off · system default input";
+}
+
+function recognitionSummary(input: SettingsSummaryInput): string {
+  if (input.runtime === "browser") return "Needs the desktop app";
+  if (input.speechModel === undefined) return "Local speech model";
+  return input.speechModel ? `${input.speechModel} installed` : "No speech model installed";
 }

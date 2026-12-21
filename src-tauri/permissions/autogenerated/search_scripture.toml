@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-search-scripture"
+description = "Enables the search_scripture command without any pre-configured scope."
+commands.allow = ["search_scripture"]
+
+[[permission]]
+identifier = "deny-search-scripture"
+description = "Denies the search_scripture command without any pre-configured scope."
+commands.deny = ["search_scripture"]

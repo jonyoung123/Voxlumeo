@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-set-recognition-focus"
+description = "Enables the set_recognition_focus command without any pre-configured scope."
+commands.allow = ["set_recognition_focus"]
+
+[[permission]]
+identifier = "deny-set-recognition-focus"
+description = "Denies the set_recognition_focus command without any pre-configured scope."
+commands.deny = ["set_recognition_focus"]

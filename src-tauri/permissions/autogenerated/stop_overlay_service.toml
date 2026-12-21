@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-stop-overlay-service"
+description = "Enables the stop_overlay_service command without any pre-configured scope."
+commands.allow = ["stop_overlay_service"]
+
+[[permission]]
+identifier = "deny-stop-overlay-service"
+description = "Denies the stop_overlay_service command without any pre-configured scope."
+commands.deny = ["stop_overlay_service"]

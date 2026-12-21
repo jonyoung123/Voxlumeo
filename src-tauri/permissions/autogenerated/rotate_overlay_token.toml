@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-rotate-overlay-token"
+description = "Enables the rotate_overlay_token command without any pre-configured scope."
+commands.allow = ["rotate_overlay_token"]
+
+[[permission]]
+identifier = "deny-rotate-overlay-token"
+description = "Denies the rotate_overlay_token command without any pre-configured scope."
+commands.deny = ["rotate_overlay_token"]

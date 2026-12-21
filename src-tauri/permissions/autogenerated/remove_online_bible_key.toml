@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-remove-online-bible-key"
+description = "Enables the remove_online_bible_key command without any pre-configured scope."
+commands.allow = ["remove_online_bible_key"]
+
+[[permission]]
+identifier = "deny-remove-online-bible-key"
+description = "Denies the remove_online_bible_key command without any pre-configured scope."
+commands.deny = ["remove_online_bible_key"]

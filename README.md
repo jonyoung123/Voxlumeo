@@ -1,136 +1,141 @@
 # Voxlumeo
 
-**Hear it. Discover it.** Voxlumeo is a local-first desktop app for audio discovery and live presentation. It listens during a session you start, suggests matching music, Scripture and book passages, and lets an operator decide what reaches the audience: an OBS Browser Source overlay or an optional projector window. Each feature also works on its own, without the microphone.
+*Hear it. Discover it.*
 
-> **Status:** all eight phases are implemented. Some checks still need real hardware; see "Not yet verified" below.
->
-> - **Shell:** design system, light and dark themes, layouts from 320 px, Settings and a built-in Guide.
-> - **Offline readers and search:**
->   - Bible: WEB, BSB, KJV, ASV, BBE, Darby, YLT and Webster (all public domain; NLT, AMP and other copyrighted translations cannot be bundled).
->   - Hymns, with TXT/LRC import.
->   - Books, with TXT/EPUB import.
-> - **Presentation:**
->   - preview and program, with lock, blank and a queue
->   - a transparent OBS Browser Source overlay on 127.0.0.1
->   - an optional projector window
->   - timed-lyric follow mode, started by the operator
-> - **Listening:** one native microphone session that continues across screens.
-> - **Local recognition:** whisper.cpp transcription on this computer, with ranked Scripture, hymn and book suggestions and their evidence.
-> - **Sound classification:** speech, music or singing, used only to decide what to work on first. It uses a built-in estimate, or optional YAMNet.
-> - **Add lyrics:** paste the words, import TXT/LRC, or import a CCLI SongSelect download (`.usr` or lyrics `.txt`, with its credit line shown on the first slide). When a song isn't found, "Search the web" opens your browser so you can copy the words in
-> - **Online music (opt-in, off by default):**
->   - LRCLIB lyrics lookup by title and artist
->   - experimental recording identification through a SongRec you install yourself, manual or automatic; "Get its lyrics" then looks the song up and opens its lyrics, ready to add and preview
-> - **Online Bible versions (opt-in, off by default):** licensed translations such as NLT or AMP from API.Bible, with your own free key (ADR-0009)
-> - **NDI® output (Phase 9, off by default):** the approved program as a transparent NDI source on your local network, for vMix, Wirecast or OBS with DistroAV, using an NDI runtime you install yourself (ADR-0010). Built and unit-tested; not yet tested with a real NDI receiver
->
-> **Not yet verified:**
-> - the overlay in real OBS Studio
-> - a projector on a physical second display
-> - an acoustic microphone test with a live speaker or choir
-> - Intel Macs, Windows and Linux
->
-> **Planned next, in order:** a Windows build, matching by meaning, and a bigger speech model.
->
-> See [docs/architecture/implementation-plan.md](docs/architecture/implementation-plan.md) and [docs/architecture/quality-audit.md](docs/architecture/quality-audit.md).
+Voxlumeo is a desktop app for people who run the screens at church services, talks and live events. Once you start listening, it follows what's being said or sung and suggests the Bible verse, hymn or book passage it thinks it heard. You look at the suggestion, check it in a private preview, and send it to the audience only when you're happy with it. Nothing goes on screen by itself.
 
-## Optional downloads and tools
+The output can go to OBS as a transparent browser overlay over your camera, to a projector window, or to anything that receives NDI. Everything runs on your own computer. The Bible reader, hymn library and book reader also work as ordinary tools with the microphone off.
 
-Nothing here is needed for reading, searching or presenting.
+## What it does
 
-| What | Why | How |
+- **Bible.** WEB, BSB, KJV, ASV, BBE, Darby, YLT and Webster are included, all public domain, with reading and search that work offline. Copyrighted translations such as the NLT or AMP can't be bundled. You can show them through API.Bible with a free key of your own (see below).
+- **Hymns and songs.** A small public-domain hymn library is included. You can add your own songs by pasting the words, importing a TXT or LRC file, or importing a CCLI SongSelect download (`.usr` or the lyrics `.txt`). The CCLI credit line appears on the first slide. If a song isn't found, "Search the web" opens your browser so you can find the words and paste them in.
+- **Books.** Import your own TXT or EPUB files (DRM-free) and search or present passages from them.
+- **Listening.** One microphone session runs across every screen until you stop it. Speech and singing are transcribed on your computer with whisper.cpp, and matching verses, hymns and passages show up as suggestions, along with the words that matched.
+- **Presenting.** Preview and program are kept separate. You also get a queue, lock, blank, and next/previous line or verse. *Follow along* can keep a live song or Bible reading on the line being sung or read. You switch it on yourself, and it gives way the moment you take over.
+- **Recorded music (optional).** If you install SongRec, Voxlumeo can try to identify a song that's playing and then fetch its lyrics from LRCLIB. If it gets the song wrong, press "Wrong song" and it will listen again.
+
+## What still needs testing
+
+These parts are written, but nobody has tried them on real equipment yet:
+
+- the overlay in OBS Studio itself (so far it's only been tested in a browser)
+- a projector on a second physical display
+- NDI output reaching a receiver on another computer (the source shows up on the network, but no receiver has connected yet)
+- a proper microphone test with a live speaker or choir
+- Intel Macs, Windows and Linux
+
+Coming next: a Windows build, matching by meaning as well as by words, and support for a larger speech model. The [implementation plan](docs/architecture/implementation-plan.md) and the [quality audit](docs/architecture/quality-audit.md) go into more detail.
+
+## Optional extras
+
+You don't need any of these to read, search or present. Each one is off until you turn it on.
+
+| Extra | What it's for | How to get it |
 | --- | --- | --- |
-| Whisper speech model (base.en 148 MB recommended, tiny.en 78 MB) | Recognising speech and singing on this computer | Settings › Recognition › Download |
-| YAMNet sound classifier (16 MB) | More accurate speech, music and singing labels than the built-in estimate | Settings › Recognition › Sound classification |
-| An API.Bible key (free, non-commercial plan) | Showing licensed Bible versions such as NLT or AMP. Needs an internet connection; projection may need the publisher's permission | Sign up at api.bible, create an app, then paste its key under Settings › Content › Online Bible versions |
-| NDI runtime (NDI Tools; proprietary, free) | NDI output to vMix, OBS (DistroAV) and other NDI tools. Off by default; makes a source visible on your network while on | Download from [ndi.video/tools](https://ndi.video/tools/) (macOS: `brew install --cask ndi-tools`), then choose Check again in Presentation › NDI output |
-| SongRec (GPL-3.0, unofficial Shazam client; macOS support is unofficial) | Identifying *recorded* music. Off by default; sends an audio fingerprint when used | Install it yourself (for example `brew install songrec`), then opt in under Settings › Recognition |
+| Whisper speech model (base.en, 148 MB, recommended; or tiny.en, 78 MB) | Recognising speech and singing on your computer | Settings › Recognition › Download |
+| YAMNet sound classifier (16 MB) | Telling speech, music and singing apart more reliably than the built-in estimate | Settings › Recognition › Sound classification |
+| API.Bible key (free for non-commercial use) | Showing licensed versions such as the NLT or AMP. Needs internet, and projecting them may need the publisher's permission | Sign up at api.bible, create an app, and paste its key into Settings › Content › Online Bible versions |
+| NDI runtime, part of NDI Tools (free, proprietary) | Sending the program to vMix, Wirecast, or OBS with DistroAV | Download it from [ndi.video/tools](https://ndi.video/tools/) (on a Mac, `brew install --cask ndi-tools`), then press Check again under Presentation › NDI output |
+| SongRec (GPL-3.0, an unofficial Shazam client; Mac support is unofficial) | Identifying recorded music. It sends an audio fingerprint when used | Install it yourself (for example `brew install songrec`) and turn it on in Settings › Recognition |
 
-## Stack
+## Getting started
 
-- Next.js 16 (App Router, static export), TypeScript strict, Tailwind CSS v4, Zod, Lucide, next-themes
-- Tauri v2 + Rust (native services; no Node runtime in the packaged app)
-- Vitest + Testing Library, Playwright
-
-## Prerequisites (macOS first)
+You'll need:
 
 - Node.js 24 LTS and npm 11
-- Rust stable (tested with 1.100.1) and Xcode Command Line Tools
-- CMake (builds whisper.cpp): `brew install cmake`
-- One time, for end-to-end tests: `npx playwright install chromium`
+- Rust stable (I use 1.100.1), plus the Xcode Command Line Tools on a Mac
+- CMake, which whisper.cpp needs to build: `brew install cmake`
+- For the end-to-end tests, run `npx playwright install chromium` once
 
-## Commands
+Then:
+
+```bash
+npm install
+npm run tauri dev
+```
+
+`npm run dev` runs the interface in a normal browser at http://localhost:3000. That's handy for UI work, but anything that needs the native side (microphone, overlay, NDI) shows as unavailable there.
+
+### Useful commands
 
 | Task | Command |
 | --- | --- |
-| Install | `npm install` |
-| Desktop app (dev) | `npm run tauri dev` |
-| Browser preview (native features shown as unavailable) | `npm run dev` → http://localhost:3000 |
-| Static build (`out/`) | `npm run build` |
-| Lint / types | `npm run lint` · `npm run typecheck` |
+| Static frontend build into `out/` | `npm run build` |
+| Lint and type check | `npm run lint` and `npm run typecheck` |
 | Unit and component tests | `npm test` |
 | End-to-end tests (builds, then serves `out/` on 127.0.0.1:3210) | `npm run test:e2e` |
-| Rust fmt + clippy + tests | `npm run check:rust` |
-| Desktop build | `npm run tauri build` (debug: `npx tauri build --debug --no-bundle`) |
-| Re-download bundled Bibles and books (network) | `node scripts/fetch-content.mjs` |
+| Rust format, Clippy and tests | `npm run check:rust` |
+| Desktop installer | `npm run tauri build` (a quicker debug build: `npx tauri build --debug --no-bundle`) |
+| Download the bundled Bibles and books again | `node scripts/fetch-content.mjs` |
 
-### Hardware, model and network checks (opt-in, `cd src-tauri`)
+### Tests that need hardware, models or the network
 
-These are `#[ignore]`d so CI never needs a microphone, models or the network.
+The normal test run skips these, so CI never needs a microphone or a model. Run them from `src-tauri/` when you want to check the real thing:
 
 | Check | Command |
 | --- | --- |
 | Microphone capture | `cargo test live_capture -- --ignored --nocapture` |
-| Whisper on a WAV | `VOXLUMEO_TEST_MODEL=<ggml-base.en.bin> VOXLUMEO_TEST_WAV=<16 kHz wav> cargo test --release real_transcription -- --ignored --nocapture` |
-| Full recognition pipeline | `VOXLUMEO_TEST_MODEL_DIR=<dir> VOXLUMEO_TEST_WAV=<wav> cargo test --release real_pipeline -- --ignored --nocapture` |
-| 60-minute session | `VOXLUMEO_TEST_MODEL_DIR=<dir> VX_CLIPS=<dir> VX_LONG_MINUTES=60 cargo test --release long_session -- --ignored --nocapture` |
-| Classifier measurement | `VX_CLIPS=<dir> VX_YAMNET=<yamnet.onnx> cargo test --release measure_classifiers -- --ignored --nocapture` |
+| Whisper on a WAV file | `VOXLUMEO_TEST_MODEL=<ggml-base.en.bin> VOXLUMEO_TEST_WAV=<16 kHz wav> cargo test --release real_transcription -- --ignored --nocapture` |
+| The whole recognition pipeline | `VOXLUMEO_TEST_MODEL_DIR=<dir> VOXLUMEO_TEST_WAV=<wav> cargo test --release real_pipeline -- --ignored --nocapture` |
+| A 60-minute session (macOS and Linux) | `VOXLUMEO_TEST_MODEL_DIR=<dir> VX_CLIPS=<dir> VX_LONG_MINUTES=60 cargo test --release long_session -- --ignored --nocapture` |
+| Classifier accuracy | `VX_CLIPS=<dir> VX_YAMNET=<yamnet.onnx> cargo test --release measure_classifiers -- --ignored --nocapture` |
 | Model downloads | `cargo test --release -- --ignored --nocapture real_model_download real_yamnet_download` |
-| LRCLIB (live) | `cargo test real_lrclib -- --ignored --nocapture` |
+| LRCLIB, live | `cargo test real_lrclib -- --ignored --nocapture` |
+
+## Continuous integration
+
+Every push to `main`, including a merged pull request, runs [the workflow](.github/workflows/ci.yml). It lints, type-checks, and runs the unit, end-to-end and Rust tests on macOS. If all of those pass, it builds a macOS `.dmg` (Apple silicon) and Windows `.msi` and `.exe` installers. You can download them from the run's page under **Artifacts** for 14 days. The installers aren't code-signed, so macOS Gatekeeper and Windows SmartScreen will warn when you first open them.
+
+## Using the OBS overlay
+
+1. In Presentation, choose **Start overlay** and **Copy** the address. It looks like `http://127.0.0.1:<port>/overlay/<key>/`.
+2. In OBS, add a **Browser** source and paste the address. Leave **Local file** unticked.
+3. Set the source to your canvas size, for example 1920 × 1080, and put it above your camera in the source list.
+
+The page is transparent. Only what you take live appears on it, and **Blank** clears it straight away. The overlay only listens on your own computer (127.0.0.1), so OBS has to be running on the same machine. If OBS is on a different computer, use NDI.
+
+## Privacy
+
+There's no account, no telemetry and no history. The microphone only turns on when you press Start. Audio and transcripts stay in memory and are gone when you stop. Nothing you presented is saved, and every launch starts with a blank screen.
+
+The only things saved on your computer are:
+
+- your display and reading preferences
+- bookmarks you made
+- songs and books you imported
+- the overlay's port and access key
+- which online features you turned on (all of them start off)
+- your API.Bible key, if you added one, kept in the system keychain rather than in Voxlumeo's own files
+
+Here's what goes over the network, and when:
+
+- **LRCLIB:** only the title and artist you searched for.
+- **SongRec:** a fingerprint of the last 10 seconds of audio, only when it's identifying a song.
+- **API.Bible:** the version and chapter on screen, plus the anonymous usage report API.Bible requires (a new random id each launch).
+- **NDI:** while it's on, the approved program is visible as video on your local network.
+- **Search the web:** this just opens your browser at a Google search for the song. Voxlumeo itself doesn't send or read anything.
 
 ## Project layout
 
 ```
-docs/brand/            original brand guidelines and assets (source of truth)
-docs/architecture/     ADRs, phase plan, IPC contracts
-public/brand, fonts/   optimized brand marks; bundled OFL fonts
-src/app/               static routes: (workspace)/ = operator shell
-src/core/              design system, config, keyboard, Tauri bridge, utils
-src/features/          feature-first MVVM: models / services / viewmodels / views
-src/styles/            semantic design tokens and @font-face
-public/data/           bundled public-domain Bibles, hymns and books (see THIRD_PARTY_NOTICES.md)
-src-tauri/             Rust: commands/ audio/ recognition/ providers/ content/ text/
-                       presentation/ broadcast/ errors/
+docs/brand/            original brand guidelines and assets
+docs/architecture/     design decisions, the phase plan and IPC contracts
+public/brand, fonts/   brand marks and the bundled OFL fonts
+public/data/           public-domain Bibles, hymns and books (see THIRD_PARTY_NOTICES.md)
+src/app/               static routes; (workspace)/ is the operator shell
+src/core/              design system, config, keyboard handling, the Tauri bridge
+src/features/          one folder per feature: models, services, viewmodels, views
+src/styles/            design tokens and fonts
+src-tauri/             the Rust side: audio, recognition, providers, content,
+                       presentation, the overlay server and NDI
 tests/                 component tests (unit/) and Playwright (e2e/)
 ```
 
-## Privacy
-
-There is no history, no account and no telemetry. The microphone is used only after you choose Start. Audio and transcripts stay in memory.
-
-Only these things are stored locally:
-
-- display and reading preferences
-- bookmarks you create
-- songs and books you import
-- the overlay's port and access key
-- whether you turned on online lyrics, recording identification or online Bible versions (all off by default)
-- your API.Bible key, if you add one, in the system keychain (not in Voxlumeo's files)
-
-Online lyrics lookup sends only the title and artist you type to LRCLIB. Recording identification (optional SongRec) sends a fingerprint of the last 10 seconds, only when you choose Identify. Online Bible versions send only the version and chapter being shown, plus the usage report API.Bible requires (an anonymous id made fresh each launch). NDI output, while on, publishes the approved program as video on your local network only. "Search the web" opens your own browser at a Google search for the song title and artist; Voxlumeo itself sends and reads nothing.
-
-What was presented is never saved. Every launch starts blank.
-
-## Using the OBS overlay
-
-1. In Presentation, choose **Start overlay**, then **Copy** the URL (`http://127.0.0.1:<port>/overlay/<key>/`).
-2. In OBS, add **Sources › Browser** and paste the URL. Leave **Local file** unticked.
-3. Set the source size to your canvas, for example 1920 × 1080, and place it above your camera.
-
-The page is transparent. Only text you take live appears, and **Blank** makes it fully transparent again.
+The frontend is Next.js 16 with a static export, TypeScript, Tailwind CSS 4 and Zod. The desktop shell is Tauri 2, and the native work is done in Rust. The packaged app doesn't run Node.
 
 ## Licensing
 
-See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The Voxlumeo brand is a proposed identity that has not been trademark-cleared.
+Third-party code, data and fonts are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The Voxlumeo name and logo haven't been trademark-cleared yet.
 
 NDI® is a registered trademark of Vizrt NDI AB ([ndi.video](https://ndi.video)).

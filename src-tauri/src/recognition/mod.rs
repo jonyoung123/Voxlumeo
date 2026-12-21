@@ -1491,6 +1491,7 @@ mod tests {
     /// `sermon.wav`, instrumental `m*.wav` and sung `sing*.wav` (16 kHz mono).
     #[test]
     #[ignore]
+    #[cfg(unix)] // measures CPU with getrusage and memory with ps
     fn long_session() {
         use crate::audio::vad::EnergyVad;
         use classifier::estimate::tests::noise;
